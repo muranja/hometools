@@ -2,6 +2,8 @@
 
 An interactive, premium dark-mode web application designed to size, model, and visualize a home-scale, double-jerrycan biogas digester. This tool links engineering sizing calculations with real-time 3D WebGL rendering, biological science, and safety reference standards.
 
+**Live Demo**: [https://muranja.github.io/hometools/](https://muranja.github.io/hometools/)
+
 This project is built in conjunction with the calculations and drawings found in the [CREATIVenergie Open Source Biogas Digester Repository](https://github.com/creativenergie/open-source-biogas-digester).
 
 ---
