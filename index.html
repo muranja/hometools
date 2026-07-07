@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIY Biogas Digester Visualizer & Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Dashboard -->
+        <aside class="dashboard-sidebar">
+            <header class="app-header">
+                <div class="logo-area">
+                    <span class="logo-icon">♻️</span>
+                    <div>
+                        <h1>BioCalc 3D</h1>
+                        <p class="tagline">DIY Biogas Design Suite</p>
+                    </div>
+                </div>
+                <!-- Navigation Tabs -->
+                <nav class="tab-nav">
+                    <button class="tab-btn active" data-tab="tab-sizing">
+                        <span class="btn-icon">📐</span> Sizing & Model
+                    </button>
+                    <button class="tab-btn" data-tab="tab-science">
+                        <span class="btn-icon">🧬</span> AD Science
+                    </button>
+                    <button class="tab-btn" data-tab="tab-references">
+                        <span class="btn-icon">📚</span> Plans & Refs
+                    </button>
+                </nav>
+            </header>
+
+            <main class="sidebar-content">
+                <!-- TAB 1: SIZING & CALCULATOR -->
+                <section id="tab-sizing" class="tab-panel active">
+                    <div class="control-group card">
+                        <h2>1. Input Parameters</h2>
+                        
+                        <div class="input-field">
+                            <label for="feedstock">Feedstock Type</label>
+                            <select id="feedstock">
+                                <option value="food_waste" selected>Food Waste (Kitchen Scraps)</option>
+                                <option value="banana_fruit_waste">Banana / Fruit Waste (High C:N)</option>
+                                <option value="cow_manure">Cow Manure (Dairy/Beef)</option>
+                                <option value="poultry_manure">Poultry Manure</option>
+                                <option value="pig_manure">Pig Manure</option>
+                            </select>
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="cooking-time">Daily Cooking Target</label>
+                                <span class="val-display"><span id="cooking-time-val">1.0</span> hrs/day</span>
+                            </div>
+                            <input type="range" id="cooking-time" min="0.5" max="3.0" step="0.5" value="1.0">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="waste-mass">Daily Feedstock Mass</label>
+                                <span class="val-display"><span id="waste-mass-val">1.8</span> kg/day</span>
+                            </div>
+                            <input type="range" id="waste-mass" min="0.2" max="15.0" step="0.1" value="1.8">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="water-ratio">Water Dilution Ratio</label>
+                                <span class="val-display"><span id="water-ratio-val">1.0</span>:1 (water:waste)</span>
+                            </div>
+                            <input type="range" id="water-ratio" min="0.0" max="4.0" step="0.1" value="1.0">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="temperature">Operating Temp</label>
+                                <span class="val-display"><span id="temperature-val">25</span> °C</span>
+                            </div>
+                            <input type="range" id="temperature" min="12" max="55" step="1" value="25">
+                        </div>
+
+                        <div class="input-field">
+                            <div class="label-row">
+                                <label for="headspace-fraction">Headspace Safety</label>
+                                <span class="val-display"><span id="headspace-fraction-val">25</span>%</span>
+                            </div>
+                            <input type="range" id="headspace-fraction" min="10" max="40" step="5" value="25">
+                        </div>
+                    </div>
+
+                    <div class="results-group card">
+                        <h2>2. Sizing Calculations</h2>
+                        
+                        <div class="metric-row">
+                            <div class="metric-item">
+                                <span class="metric-label">Active Slurry Vol (Vd)</span>
+                                <span class="metric-value"><span id="active-volume">--</span> <span class="unit">L</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Total Container Vol (Vt)</span>
+                                <span class="metric-value"><span id="total-volume">--</span> <span class="unit">L</span></span>
+                            </div>
+                        </div>
+
+                        <div class="metric-row">
+                            <div class="metric-item">
+                                <span class="metric-label">Daily Slurry Inflow (Q)</span>
+                                <span class="metric-value"><span id="slurry-inflow">--</span> <span class="unit">L/day</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Hydraulic Retention (HRT)</span>
+                                <span class="metric-value"><span id="hrt-days">--</span> <span class="unit">days</span></span>
+                            </div>
+                        </div>
+
+                        <div class="metric-row">
+                            <div class="metric-item">
+                                <span class="metric-label">Total Solids (TS)</span>
+                                <span class="metric-value"><span id="ts-percent">--</span> <span class="unit">%</span></span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Organic Loading Rate</span>
+                                <span class="metric-value"><span id="olr-value">--</span> <span class="unit">kg VS/m³·d</span></span>
+                            </div>
+                        </div>
+
+                        <div class="olr-meter-container">
+                            <div class="olr-meter-bar">
+                                <div id="olr-indicator" class="olr-indicator"></div>
+                            </div>
+                            <div class="olr-labels">
+                                <span>Underloaded</span>
+                                <span>Optimal</span>
+                                <span>Acidification Danger</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="jerrycan-results card">
+                        <h2>3. Home Sizing (Required Cans)</h2>
+                        <div class="metric-row">
+                            <div class="metric-item highlight-blue">
+                                <span class="metric-label">50L Jerrycans Needed</span>
+                                <span class="metric-value"><span id="cans-50l">--</span> <span class="unit">cans</span></span>
+                            </div>
+                            <div class="metric-item highlight-orange">
+                                <span class="metric-label">20L Jerrycans Needed</span>
+                                <span class="metric-value"><span id="cans-20l">--</span> <span class="unit">cans</span></span>
+                            </div>
+                        </div>
+                        <p class="jerrycan-hint">Note: Connecting more than 4 jerrycans in parallel creates high gas leak risks. We recommend a single 150-200L blue barrel instead.</p>
+                    </div>
+
+                    <div class="yield-group card">
+                        <h2>4. Predicted Energy Yield</h2>
+                        
+                        <div class="yield-block">
+                            <div class="yield-item">
+                                <span class="yield-icon">💨</span>
+                                <div>
+                                    <span class="yield-label">Daily Biogas Yield</span>
+                                    <span class="yield-value"><span id="biogas-yield">--</span> L/day</span>
+                                </div>
+                            </div>
+                            <div class="yield-item">
+                                <span class="yield-icon">🔥</span>
+                                <div>
+                                    <span class="yield-label">Cooking Energy Equivalent</span>
+                                    <span class="yield-value"><span id="energy-yield">--</span> kWh/day</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alerts Container -->
+                    <div id="alerts-container"></div>
+                </section>
+
+                <!-- TAB 2: BIOLOGICAL SCIENCE -->
+                <section id="tab-science" class="tab-panel">
+                    <div class="science-content scrollable">
+                        <div class="card">
+                            <h2>The Biology of Anaerobic Digestion</h2>
+                            <p>Anaerobic digestion (AD) is a sequential microbial process where consortia of bacteria and archaea break down biodegradable matter in the complete absence of oxygen.</p>
+                            
+                            <div class="ad-stage">
+                                <div class="stage-header">
+                                    <span class="stage-num">1</span>
+                                    <h3>Hydrolysis</h3>
+                                </div>
+                                <p>Extracellular enzymes break down complex polymers (carbohydrates, proteins, and lipids) into soluble monomers (sugars, amino acids, and fatty acids).</p>
+                                <div class="equation">
+                                    (C<sub>6</sub>H<sub>10</sub>O<sub>5</sub>)<sub>n</sub> + nH<sub>2</sub>O &rarr; nC<sub>6</sub>H<sub>12</sub>O<sub>6</sub>
+                                </div>
+                            </div>
+
+                            <div class="ad-stage">
+                                <div class="stage-header">
+                                    <span class="stage-num">2</span>
+                                    <h3>Acidogenesis</h3>
+                                </div>
+                                <p>Fermentative bacteria convert the soluble organic molecules into volatile fatty acids (VFAs), lactic acid, alcohols, carbon dioxide (CO<sub>2</sub>), and hydrogen gas (H<sub>2</sub>).</p>
+                                <div class="equation">
+                                    C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> &rarr; 2C<sub>2</sub>H<sub>5</sub>OH + 2CO<sub>2</sub>
+                                </div>
+                            </div>
+
+                            <div class="ad-stage">
+                                <div class="stage-header">
+                                    <span class="stage-num">3</span>
+                                    <h3>Acetogenesis</h3>
+                                </div>
+                                <p>Acetogenic bacteria digest the VFAs and alcohols, converting them primarily into acetic acid, carbon dioxide, and hydrogen gas.</p>
+                                <div class="equation">
+                                    CH<sub>3</sub>CH<sub>2</sub>COO<sup>-</sup> + 3H<sub>2</sub>O &rarr; CH<sub>3</sub>COO<sup>-</sup> + H<sup>+</sup> + HCO<sub>3</sub><sup>-</sup> + 3H<sub>2</sub>
+                                </div>
+                            </div>
+
+                            <div class="ad-stage">
+                                <div class="stage-header">
+                                    <span class="stage-num">4</span>
+                                    <h3>Methanogenesis</h3>
+                                </div>
+                                <p>Strictly anaerobic archaea (methanogens) consume the acetic acid, hydrogen, and carbon dioxide to generate methane (CH<sub>4</sub>). This is the rate-limiting and most pH-sensitive step.</p>
+                                <div class="equation">
+                                    <strong>Acetoclastic:</strong> CH<sub>3</sub>COOH &rarr; CH<sub>4</sub> + CO<sub>2</sub><br>
+                                    <strong>Hydrogenotrophic:</strong> CO<sub>2</sub> + 4H<sub>2</sub> &rarr; CH<sub>4</sub> + 2H<sub>2</sub>O
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h2>Detailed Feedstock Suitability</h2>
+                            <div class="spec-table-container">
+                                <table class="spec-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Feedstock</th>
+                                            <th>Suitability</th>
+                                            <th>C:N Ratio</th>
+                                            <th>Notes</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Kitchen Scraps</strong></td>
+                                            <td>High</td>
+                                            <td>20:1 - 25:1</td>
+                                            <td>Excellent balance. Chop finely.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Bananas / Fruits</strong></td>
+                                            <td>High (Care Needed)</td>
+                                            <td>35:1 - 45:1</td>
+                                            <td>Ferments rapidly. Sours pH if overloaded. Balance with nitrogen.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Cow Manure</strong></td>
+                                            <td>Excellent (Seeding)</td>
+                                            <td>15:1 - 20:1</td>
+                                            <td>Provides ideal bacterial starter culture. Very stable.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Poultry Manure</strong></td>
+                                            <td>Moderate</td>
+                                            <td>8:1 - 10:1</td>
+                                            <td>High nitrogen. Excessive feed yields toxic ammonia.</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Citrus / Oils</strong></td>
+                                            <td>DO NOT FEED</td>
+                                            <td>-</td>
+                                            <td>Citrus oils (limonene) kill bacteria. Fats cause floating scum.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB 3: REFERENCES & PLANS -->
+                <section id="tab-references" class="tab-panel">
+                    <div class="references-content scrollable">
+                        <div class="card">
+                            <h2>DIY Double-Jerrycan Blueprints</h2>
+                            <p>This layout models a standard low-cost setup derived from popular open-source layouts (e.g., Avi Makes Stuff, Solar CITIES):</p>
+                            
+                            <div class="spec-table-container">
+                                <table class="spec-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Detail</th>
+                                            <th>Dimension / Spec</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Digester Jerrycan</strong></td>
+                                            <td>20 - 50L Blue HDPE (Airtight Lid)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Inlet Tube</strong></td>
+                                            <td>2" PVC, extends to 5cm from bottom</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Slurry Outlet</strong></td>
+                                            <td>1.5" PVC bulkhead, placed at max liquid height</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>PVC Elbows</strong></td>
+                                            <td>90° PVC elbow joints on inlets & outlets</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Gas Port</strong></td>
+                                            <td>1/2" Brass Barb + Threaded Bulkhead</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Outer Gas Jacket</strong></td>
+                                            <td>50L Open-top drum filled with water</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Inverted Gas Dome</strong></td>
+                                            <td>30L Jerrycan (inverted, floats on water)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h2>Engineering References & Tools</h2>
+                            <ul class="ref-links">
+                                <li>
+                                    <span class="ref-icon">📝</span>
+                                    <div class="ref-details">
+                                        <a href="BLOG.md" target="_blank">DIY Biogas Science Blog Post</a>
+                                        <p>Read our comprehensive biological and chemical breakdown of anaerobic digestion, banana fermentation, and safety guidelines.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="ref-icon">📂</span>
+                                    <div class="ref-details">
+                                        <a href="https://github.com/creativenergie/open-source-biogas-digester" target="_blank">CREATIVenergie Biogas Repository</a>
+                                        <p>Primary repository source for general arrangement layouts, bill of materials, and Excel sizing calculations.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="ref-icon">🎬</span>
+                                    <div class="ref-details">
+                                        <a href="https://www.youtube.com/results?search_query=Avi+Makes+Stuff+biogas+digester" target="_blank">Avi Makes Stuff YouTube Guide</a>
+                                        <p>Practical step-by-step jerrycan assembly video, drilling dimensions, and schematic sheets.</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <span class="ref-icon">☀️</span>
+                                    <div class="ref-details">
+                                        <a href="https://solarcities.solutions" target="_blank">Solar CITIES Global Solutions</a>
+                                        <p>Pioneering open-source organization detailing DIY home-scale and school-scale biogas designs.</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </aside>
+
+        <!-- 3D Canvas Visualizer -->
+        <div class="visualizer-container">
+            <!-- 3D Viewport -->
+            <div id="canvas-container"></div>
+            
+            <!-- 3D HUD Annotations Overlay -->
+            <div id="annotations-overlay" class="annotations-overlay">
+                <div class="annotation-label" id="anno-inlet">
+                    <div class="anno-pill">Feedstock Inlet Funnel</div>
+                    <div class="anno-dot"></div>
+                </div>
+                <div class="annotation-label" id="anno-digester">
+                    <div class="anno-pill">Digester Tank (Can 1)</div>
+                    <div class="anno-dot"></div>
+                </div>
+                <div class="annotation-label" id="anno-overflow">
+                    <div class="anno-pill">90° PVC Overflow Elbow</div>
+                    <div class="anno-dot"></div>
+                </div>
+                <div class="annotation-label" id="anno-valve">
+                    <div class="anno-pill">3-Way Gas Valve</div>
+                    <div class="anno-dot"></div>
+                </div>
+                <div class="annotation-label" id="anno-storage">
+                    <div class="anno-pill">Floating Gas Dome (Can 2)</div>
+                    <div class="anno-dot"></div>
+                </div>
+            </div>
+            
+            <!-- Canvas HUD Overlay -->
+            <div class="canvas-hud">
+                <div class="hud-card">
+                    <h3>3D Jerrycan Layout</h3>
+                    <div class="hud-item"><span class="hud-dot blue"></span> <span>HDPE Container (Translucent)</span></div>
+                    <div class="hud-item"><span class="hud-dot green"></span> <span>Active Digestate Liquid Level</span></div>
+                    <div class="hud-item"><span class="hud-dot pipe"></span> <span>PVC Pipes (Curved PVC Elbows)</span></div>
+                    <div class="hud-item"><span class="hud-dot silver"></span> <span>Floating Drum Gas Holder (Volume: <span id="hud-gas-vol">--</span>L)</span></div>
+                </div>
+                <button id="btn-reset-view" class="hud-btn">🔄 Reset Camera</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Scripts (CDNs + Local Modules) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>

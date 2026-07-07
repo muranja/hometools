@@ -1,0 +1,766 @@
+/* -------------------------------------------------------------
+   DIY Biogas Digester UI CSS - Glassmorphic Dark-Mode Palette
+   ------------------------------------------------------------- */
+
+:root {
+    --bg-primary: #080c14;
+    --bg-sidebar: rgba(13, 20, 35, 0.75);
+    --card-bg: rgba(22, 33, 54, 0.45);
+    --card-border: rgba(255, 255, 255, 0.06);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-blue: #38bdf8;
+    --accent-green: #4ade80;
+    --accent-orange: #fb923c;
+    --accent-red: #f87171;
+    --pipe-color: #cbd5e1;
+    --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --transition-speed: 0.25s;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* App Layout Grid */
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Sidebar Dashboard Styles */
+.dashboard-sidebar {
+    width: 480px;
+    height: 100%;
+    background-color: var(--bg-sidebar);
+    border-right: 1px solid var(--card-border);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.app-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 8px rgba(74, 222, 128, 0.4));
+}
+
+.logo-area h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+/* Tab Selection Layout */
+.tab-nav {
+    display: flex;
+    gap: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 10px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    padding: 10px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all var(--transition-speed) ease;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.tab-btn.active {
+    color: var(--text-primary);
+    background-color: var(--card-bg);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--card-border);
+}
+
+/* Main Dashboard Scrolling Panel */
+.sidebar-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+.sidebar-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Card Wrappers */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-left: 3px solid var(--accent-green);
+    padding-left: 10px;
+}
+
+/* Sizing Controls Input Styling */
+.input-field {
+    margin-bottom: 18px;
+}
+
+.input-field:last-child {
+    margin-bottom: 0;
+}
+
+.input-field label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.val-display {
+    font-size: 0.85rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+/* Style Select Fields */
+select {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    padding: 10px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    cursor: pointer;
+    transition: border-color var(--transition-speed) ease;
+}
+
+select:focus {
+    border-color: var(--accent-blue);
+}
+
+/* Custom Sliders styling */
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    outline: none;
+    margin: 8px 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+    transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+/* Calculations & Calculations Grid */
+.metric-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.metric-row:last-child {
+    margin-bottom: 0;
+}
+
+.metric-item {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.metric-label {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.metric-value .unit {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-left: 2px;
+}
+
+/* Organic Loading Rate Gauge */
+.olr-meter-container {
+    margin-top: 18px;
+}
+
+.olr-meter-bar {
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(to right, 
+        var(--accent-blue) 0%, 
+        var(--accent-green) 30%, 
+        var(--accent-green) 60%, 
+        var(--accent-orange) 80%, 
+        var(--accent-red) 100%
+    );
+    border-radius: 4px;
+    position: relative;
+    overflow: visible;
+}
+
+.olr-indicator {
+    width: 4px;
+    height: 16px;
+    background-color: var(--text-primary);
+    border: 1px solid #000;
+    border-radius: 2px;
+    position: absolute;
+    top: -4px;
+    left: 40%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    transition: left var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.olr-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+}
+
+/* Yield Block Styles */
+.yield-block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.yield-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background-color: rgba(74, 222, 128, 0.05);
+    border: 1px solid rgba(74, 222, 128, 0.1);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.yield-item:nth-child(2) {
+    background-color: rgba(251, 146, 60, 0.05);
+    border: 1px solid rgba(251, 146, 60, 0.1);
+}
+
+.yield-icon {
+    font-size: 1.8rem;
+}
+
+.yield-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.yield-value {
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+/* Alert Notification Boxes */
+.alert-box {
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 14px;
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    animation: slideIn 0.3s ease-out;
+}
+
+.alert-box.danger {
+    background-color: rgba(248, 113, 113, 0.1);
+    border: 1px solid rgba(248, 113, 113, 0.25);
+    color: #fca5a5;
+}
+
+.alert-box.warning {
+    background-color: rgba(251, 146, 60, 0.1);
+    border: 1px solid rgba(251, 146, 60, 0.25);
+    color: #fed7aa;
+}
+
+.alert-icon {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Tab Panels Display */
+.tab-panel {
+    display: none;
+    height: 100%;
+}
+
+.tab-panel.active {
+    display: block;
+}
+
+/* Biological Science Styling */
+.scrollable {
+    height: 100%;
+    overflow-y: visible;
+}
+
+.ad-stage {
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+    padding: 16px;
+    margin-top: 14px;
+    border-left: 2px solid var(--accent-blue);
+}
+
+.stage-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.stage-num {
+    background-color: var(--accent-blue);
+    color: var(--bg-primary);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.ad-stage h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ad-stage p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.equation {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-family: monospace;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    color: var(--accent-green);
+    overflow-x: auto;
+}
+
+.science-content ul, .references-content ul {
+    margin-top: 10px;
+    padding-left: 18px;
+}
+
+.science-content li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+}
+
+.science-content strong {
+    color: var(--text-primary);
+}
+
+/* References Styling */
+.spec-table-container {
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+}
+
+.spec-table th, .spec-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.spec-table th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+}
+
+.spec-table td strong {
+    color: var(--accent-blue);
+}
+
+.ref-links {
+    list-style: none;
+    padding: 0 !important;
+}
+
+.ref-links li {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.ref-links li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.ref-icon {
+    font-size: 1.4rem;
+    margin-top: 2px;
+}
+
+.ref-details a {
+    color: var(--accent-green);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color var(--transition-speed) ease;
+}
+
+.ref-details a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+.ref-details p {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* 3D Visualizer Canvas Viewport */
+.visualizer-container {
+    flex: 1;
+    height: 100%;
+    position: relative;
+    background: radial-gradient(circle at center, #0f1c30 0%, #05080f 100%);
+}
+
+#canvas-container {
+    width: 100%;
+    height: 100%;
+    outline: none;
+}
+
+/* Canvas HUD Overlay panel */
+.canvas-hud {
+    position: absolute;
+    bottom: 24px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+}
+
+.hud-card {
+    background-color: rgba(8, 12, 20, 0.75);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 14px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    pointer-events: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hud-card h3 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.hud-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.hud-item:last-child {
+    margin-bottom: 0;
+}
+
+.hud-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.hud-dot.blue {
+    background-color: rgba(56, 189, 248, 0.6);
+    border: 1px solid var(--accent-blue);
+}
+
+.hud-dot.green {
+    background-color: rgba(74, 222, 128, 0.6);
+    border: 1px solid var(--accent-green);
+}
+
+.hud-dot.pipe {
+    background-color: var(--pipe-color);
+}
+
+.hud-dot.silver {
+    background-color: #94a3b8;
+    border: 1px solid #cbd5e1;
+}
+
+.hud-btn {
+    pointer-events: auto;
+    background-color: rgba(30, 41, 59, 0.7);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all var(--transition-speed) ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.hud-btn:hover {
+    background-color: var(--accent-blue);
+    color: var(--bg-primary);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Overrides */
+@media (max-width: 1024px) {
+    .app-container {
+        flex-direction: column-reverse;
+    }
+    .dashboard-sidebar {
+        width: 100%;
+        height: 50%;
+        border-right: none;
+        border-top: 1px solid var(--card-border);
+    }
+    .visualizer-container {
+        height: 50%;
+    }
+    .canvas-hud {
+        bottom: 16px;
+        right: 16px;
+    }
+}
+
+/* -------------------------------------------------------------
+   3D Annotation Overlay & Sizing Highlight Styles
+   ------------------------------------------------------------- */
+
+.annotations-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.annotation-label {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.1s ease-out;
+    opacity: 0;
+    transform: translate(-50%, -100%) scale(0.9);
+}
+
+.annotation-label.visible {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1.0);
+}
+
+.anno-pill {
+    background-color: rgba(8, 12, 20, 0.85);
+    border: 1px solid var(--accent-blue);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 10px rgba(56, 189, 248, 0.2);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.anno-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--accent-blue);
+    border-radius: 50%;
+    margin-top: 4px;
+    box-shadow: 0 0 6px var(--accent-blue);
+}
+
+/* Sizing results highlights */
+.highlight-blue {
+    border-left: 3px solid var(--accent-blue) !important;
+}
+
+.highlight-orange {
+    border-left: 3px solid var(--accent-orange) !important;
+}
+
+.jerrycan-hint {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    line-height: 1.3;
+}
+
